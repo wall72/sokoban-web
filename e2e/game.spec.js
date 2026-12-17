@@ -1,10 +1,10 @@
 const { test, expect } = require('@playwright/test');
 
-// One box one push from its goal: player 23, box 24, goal 25 on an 8x8 board
+// One box one push from its goal: player 27, box 28, goal 29 on an 8x8 board
 // (row 3). One ArrowRight / dpad-right wins with 1 push.
 const simpleGame = overrides => JSON.stringify({
-    mode: 'normal', size: 8, walls: [], goals: [25], boxes: [24], player: 23,
-    par: 1, solution: [[24, 'R']], initial: { boxes: [24], player: 23 },
+    mode: 'normal', size: 8, walls: [], goals: [29], boxes: [28], player: 27,
+    par: 1, solution: [[28, 'R']], initial: { boxes: [28], player: 27 },
     pushes: 0, moves: 0, gameStatus: 'playing', baseSeconds: 0,
     hintLeft: 3, submitted: true, ...overrides
 });
@@ -85,6 +85,6 @@ test('hint highlights the next push and counts down', async ({ page }) => {
 
 test('language toggle switches UI to Korean', async ({ page }) => {
     await page.goto('/');
-    await page.locator('.lang-btn[data-lang="ko"]').click();
+    await page.locator('.lang-btn[data-lang="ko"]').first().click();
     await expect(page.locator('.mode-btn[data-mode="normal"]')).toHaveText('보통');
 });

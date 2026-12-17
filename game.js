@@ -1,5 +1,5 @@
 const {
-    DIRS, HINT_LIMIT, wallSet, neighbor, deadSquares, isWon, step, solve,
+    DIRS, DIR_BY_CODE, HINT_LIMIT, wallSet, neighbor, deadSquares, isWon, step, solve,
     dealPuzzle, normalizeAssistCount, isValidSavedGame, formatSeconds,
     DEFAULT_PLAYER_NAME, sanitizePlayerName, normalizeEntries, entriesForMode, addLeaderboardEntry
 } = SokobanLogic;
@@ -347,7 +347,7 @@ class SokobanGame {
             this.walls = saved.walls; this.goals = saved.goals;
             this.boxes = saved.boxes; this.player = saved.player;
             this.par = saved.par;
-            this.solution = saved.solution || [];
+            this.solution = (saved.solution || []).map(p => Array.isArray(p) ? { from: p[0], dir: DIR_BY_CODE[p[1]] } : p);
             this.initial = saved.initial || null;
             this.pushes = saved.pushes; this.walks = saved.moves;
             this.gameStatus = saved.gameStatus;
