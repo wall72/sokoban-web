@@ -1,0 +1,1 @@
+{"background_color": "#E3F2FD", "description": "Puzzle: push every box onto a goal square", "display": "standalone", "icons": [{"purpose": "any maskable", "sizes": "any", "src": "icon.svg", "type": "image/svg+xml"}], "lang": "en", "name": "Sokoban", "scope": ".", "short_name": "Sokoban", "start_url": ".", "theme_color": "#1e88e5"}
